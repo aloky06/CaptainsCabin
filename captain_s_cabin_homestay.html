@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captain's Cabin Homestay & Family Stay | Babatpur, Ramai Patti, Varanasi</title>
+
+    <!-- Google Fonts with graceful system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & RESET (100% SELF-CONTAINED STYLING)
+           ========================================================================== */
+        :root {
+            --navy: #1B2A38;
+            --navy-deep: #111C26;
+            --navy-light: #25384B;
+            --cream: #FAF7F2;
+            --white: #FFFFFF;
+            --gold: #C8A252;
+            --gold-light: #E2C583;
+            --gold-dark: #A68236;
+            --sand: #F1ECE1;
+            --slate: #2C3E50;
+            --text-muted: #5A6B7C;
+            --border-subtle: rgba(27, 42, 56, 0.1);
+            --border-gold: rgba(200, 162, 82, 0.35);
+            --shadow-sm: 0 4px 14px rgba(27, 42, 56, 0.06);
+            --shadow-md: 0 12px 30px rgba(27, 42, 56, 0.1);
+            --shadow-lg: 0 22px 50px rgba(17, 28, 38, 0.22);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 9999px;
+            --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--cream);
+            color: var(--slate);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-pad {
+            padding: 88px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4vw, 2.85rem);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .section-title span {
+            color: var(--gold-dark);
+            font-style: italic;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+            max-width: 650px;
+            margin: 14px auto 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           2. ANIMATIONS & SCROLL REVEAL
+           ========================================================================== */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.4; }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* ==========================================================================
+           3. BUTTONS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: var(--transition);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--navy-deep);
+            box-shadow: 0 8px 22px rgba(200, 162, 82, 0.32);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+            box-shadow: 0 12px 28px rgba(200, 162, 82, 0.45);
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: var(--gold-light);
+            border-color: var(--navy);
+        }
+
+        .btn-navy:hover {
+            background: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline-light {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-outline-light:hover {
+            background: var(--white);
+            color: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-navy {
+            background: transparent;
+            color: var(--navy);
+            border-color: rgba(27, 42, 56, 0.25);
+        }
+
+        .btn-outline-navy:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           4. STICKY ANIMATED NAVBAR
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(27, 42, 56, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(17, 28, 38, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, var(--navy-light), var(--navy-deep));
+            border: 1.5px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(200, 162, 82, 0.28);
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.06em;
+            line-height: 1.1;
+            display: block;
+        }
+
+        .brand-sub {
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(250, 247, 242, 0.8);
+            display: block;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(250, 247, 242, 0.88);
+            font-size: 0.92rem;
+            font-weight: 500;
+            position: relative;
+            padding: 6px 0;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.28s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hamburger {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border-gold);
+            color: var(--gold);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: var(--navy-deep);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 18px 20px 26px;
+        }
+
+        .mobile-menu.open {
+            display: block;
+            animation: fadeInScale 0.25s ease;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 0;
+            color: var(--cream);
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* ==========================================================================
+           5. FULL-SCREEN HERO SECTION & QUICK BOOKING BAR
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            padding: 130px 0 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(200, 162, 82, 0.18), transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(37, 56, 75, 0.8), transparent 50%),
+                linear-gradient(155deg, #111C26 0%, #1B2A38 52%, #243749 100%);
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        /* Subtle nautical geometric grid & decorative anchor watermark */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(200, 162, 82, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200, 162, 82, 0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        .hero-bg-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.22;
+            mix-blend-mode: luminosity;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            background: rgba(17, 28, 38, 0.78);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            margin-bottom: 24px;
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulseGold 2s infinite;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.3rem, 5.4vw, 4.1rem);
+            font-weight: 700;
+            line-height: 1.14;
+            color: var(--white);
+            text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-title span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            margin: 22px auto 0;
+            font-size: clamp(1rem, 1.8vw, 1.16rem);
+            color: rgba(250, 247, 242, 0.88);
+            max-width: 680px;
+            font-weight: 400;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 34px;
+        }
+
+        /* Quick Availability Widget */
+        .quick-widget {
+            position: relative;
+            z-index: 3;
+            margin-top: 52px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 22px 26px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-gold);
+            color: var(--navy);
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            align-items: end;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .field-control {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid rgba(27, 42, 56, 0.16);
+            background: var(--cream);
+            color: var(--navy);
+            font-size: 0.94rem;
+            font-weight: 500;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .field-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(200, 162, 82, 0.2);
+        }
+
+        /* ==========================================================================
+           6. ABOUT & FAMILY HOSPITALITY SECTION
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 54px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-card-frame {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--white);
+            background: var(--navy);
+            aspect-ratio: 4 / 3;
+        }
+
+        .about-card-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-floating-tag {
+            position: absolute;
+            bottom: -22px;
+            right: 22px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 18px 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gold);
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-floating-tag strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            color: var(--gold);
+            line-height: 1.1;
+        }
+
+        .about-floating-tag span {
+            font-size: 0.8rem;
+            color: rgba(250, 247, 242, 0.85);
+        }
+
+        .about-copy p {
+            margin-top: 16px;
+            color: var(--slate);
+            font-size: 1rem;
+        }
+
+        .about-pillars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .pillar-box {
+            background: var(--white);
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .pillar-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--sand);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .pillar-box h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .pillar-box p {
+            margin-top: 3px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* ==========================================================================
+           7. ROOMS & FAMILY SUITES SECTION
+           ========================================================================== */
+        .rooms-section {
+            background: var(--sand);
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 48px;
+        }
+
+        .room-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+
+        .room-media {
+            position: relative;
+            height: 235px;
+            background: var(--navy);
+            overflow: hidden;
+        }
+
+        .room-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .room-card:hover .room-media img {
+            transform: scale(1.06);
+        }
+
+        .room-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(17, 28, 38, 0.86);
+            color: var(--gold-light);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 13px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-gold);
+        }
+
+        .room-price-pill {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: var(--gold);
+            color: var(--navy-deep);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .room-price-pill small {
+            font-weight: 500;
+            font-size: 0.76rem;
+        }
+
+        .room-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-title {
+            font-family: var(--font-serif);
+            font-size: 1.42rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .room-desc {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .room-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+            list-style: none;
+        }
+
+        .room-specs li {
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--cream);
+            color: var(--navy);
+            padding: 5px 11px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .room-actions {
+            margin-top: auto;
+            padding-top: 22px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .room-actions .btn {
+            padding: 10px 14px;
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           8. FILTERABLE PHOTO GALLERY & LIGHTBOX
+           ========================================================================== */
+        .gallery-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 34px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid rgba(27, 42, 56, 0.18);
+            background: var(--white);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--navy);
+            color: var(--gold-light);
+            border-color: var(--navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 36px;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 260px;
+            background: var(--navy);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .gallery-card.hidden {
+            display: none;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(17, 28, 38, 0.88) 0%, rgba(17, 28, 38, 0.1) 55%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0.92;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-cat {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--gold);
+        }
+
+        .gallery-caption {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-top: 3px;
+        }
+
+        /* ==========================================================================
+           9. HOMESTAY AMENITIES GRID
+           ========================================================================== */
+        .amenities-section {
+            background: var(--navy);
+            color: var(--white);
+            position: relative;
+        }
+
+        .amenities-section .section-title {
+            color: var(--white);
+        }
+
+        .amenities-section .section-subtitle {
+            color: rgba(250, 247, 242, 0.78);
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 46px;
+        }
+
+        .amenity-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(200, 162, 82, 0.24);
+            border-radius: var(--radius-md);
+            padding: 26px 22px;
+            transition: var(--transition);
+        }
+
+        .amenity-card:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .amenity-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(200, 162, 82, 0.16);
+            border: 1px solid var(--border-gold);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        .amenity-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .amenity-card p {
+            margin-top: 6px;
+            font-size: 0.86rem;
+            color: rgba(250, 247, 242, 0.75);
+            line-height: 1.5;
+        }
+
+        /* ==========================================================================
+           10. LIVE STAY TARIFF CALCULATOR & LOCATION SECTION
+           ========================================================================== */
+        .booking-location-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        .booking-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .tariff-summary {
+            margin-top: 22px;
+            background: var(--sand);
+            border: 1.5px dashed var(--gold-dark);
+            border-radius: var(--radius-md);
+            padding: 18px 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .tariff-meta {
+            font-size: 0.9rem;
+            color: var(--navy);
+        }
+
+        .tariff-total {
+            text-align: right;
+        }
+
+        .tariff-total span {
+            display: block;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .tariff-total strong {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            color: var(--navy);
+        }
+
+        .location-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .address-card {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-md);
+        }
+
+        .address-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            color: var(--gold);
+            margin-top: 6px;
+        }
+
+        .address-text {
+            margin-top: 12px;
+            font-size: 0.96rem;
+            color: rgba(250, 247, 242, 0.9);
+            line-height: 1.6;
+        }
+
+        .landmark-list {
+            margin-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 14px;
+            list-style: none;
+        }
+
+        .landmark-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .landmark-list li:last-child {
+            border-bottom: none;
+        }
+
+        .landmark-dist {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .map-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-subtle);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-frame-wrap {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            min-height: 230px;
+            flex: 1;
+            background: var(--sand);
+        }
+
+        .map-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 230px;
+            border: 0;
+            display: block;
+        }
+
+        .map-cta-float {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: var(--navy);
+            color: var(--gold-light);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 9px 16px;
+            border-radius: var(--radius-pill);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gold);
+            transition: var(--transition);
+        }
+
+        .map-cta-float:hover {
+            background: var(--gold);
+            color: var(--navy-deep);
+        }
+
+        /* ==========================================================================
+           11. FOOTER & FLOATING WHATSAPP
+           ========================================================================== */
+        .footer {
+            background: var(--navy-deep);
+            color: rgba(250, 247, 242, 0.78);
+            padding: 64px 0 32px;
+            border-top: 1px solid var(--border-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer h4 {
+            color: var(--gold);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 9px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: rgba(250, 247, 242, 0.58);
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 990;
+            background: #1FA855;
+            color: var(--white);
+            padding: 13px 20px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 12px 28px rgba(31, 168, 85, 0.38);
+            transition: var(--transition);
+        }
+
+        .wa-float:hover {
+            transform: translateY(-3px) scale(1.03);
+            background: #199148;
+        }
+
+        /* ==========================================================================
+           12. MODALS (ROOM DETAILS & LIGHTBOX)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(11, 19, 26, 0.85);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+            animation: fadeInScale 0.25s ease;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 620px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-gold);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(17, 28, 38, 0.82);
+            color: var(--white);
+            border: 1px solid var(--border-gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: var(--navy);
+        }
+
+        .modal-content {
+            padding: 28px;
+        }
+
+        .lightbox-box {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .lightbox-box img {
+            max-height: 78vh;
+            margin: 0 auto;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--gold);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .lightbox-caption {
+            color: var(--cream);
+            margin-top: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           13. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+            .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid, .booking-location-grid { grid-template-columns: 1fr; }
+            .quick-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-actions .btn-gold { display: none; }
+            .hamburger { display: flex; }
+            .section-pad { padding: 64px 0; }
+            .rooms-grid, .gallery-grid, .amenities-grid, .about-pillars, .form-grid-2, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .quick-grid { grid-template-columns: 1fr; }
+            .about-floating-tag { position: static; margin-top: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 1. STICKY ANIMATED NAVBAR ==================== -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">
+                <div class="brand-emblem" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C8A252" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="5" r="3"/>
+                        <line x1="12" y1="22" x2="12" y2="8"/>
+                        <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-name">CAPTAIN’S CABIN</span>
+                    <span class="brand-sub">HOMESTAY &amp; FAMILY STAY</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#amenities">Amenities</a></li>
+                <li><a href="#location">Location</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#booking" class="btn btn-gold">Book Stay</a>
+                <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav class="mobile-menu" id="mobile-menu">
+            <a href="#about" onclick="closeMobileMenu()">About Homestay</a>
+            <a href="#rooms" onclick="closeMobileMenu()">Rooms &amp; Family Suites</a>
+            <a href="#gallery" onclick="closeMobileMenu()">Photo Gallery</a>
+            <a href="#amenities" onclick="closeMobileMenu()">Amenities</a>
+            <a href="#location" onclick="closeMobileMenu()">Location &amp; Directions</a>
+            <a href="#booking" onclick="closeMobileMenu()" style="color: var(--gold); font-weight: 700;">Book Stay Now →</a>
+        </nav>
+    </header>
+
+    <!-- ==================== 2. FULL-SCREEN HERO SECTION ==================== -->
+    <section class="hero" id="top">
+        <img class="hero-bg-photo"
+             src="WhatsApp Image 2026-12-01 at 2.22.59 PM.jpeg"
+             alt="Captain's Cabin Homestay Facade"
+             onerror="this.style.display='none'">
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Babatpur • Near Varanasi Airport (Ramai Patti)</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Your Peaceful <span>Family Homestay</span> Near Varanasi Airport
+                </h1>
+
+                <p class="hero-desc">
+                    Experience warm residential hospitality, spacious air-conditioned rooms, and a lush green garden lawn at Captain’s Cabin—located near RTO Rd, behind Devantara Kashi Hotel, Babatpur, Ramai Patti.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#rooms" class="btn btn-gold">Explore Rooms</a>
+                    <a href="https://wa.me/919839012345?text=Hello%20Captain's%20Cabin%20Homestay!%20I%20would%20like%20to%20inquire%20about%20room%20availability." target="_blank" rel="noopener" class="btn btn-outline-light">
+                        Book on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Availability Bar -->
+            <div class="quick-widget reveal">
+                <form class="quick-grid" onsubmit="applyQuickSearch(event)">
+                    <div class="field-group">
+                        <label for="quick-checkin">Check-In Date</label>
+                        <input type="date" id="quick-checkin" class="field-control" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="quick-checkout">Check-Out Date</label>
+                        <input type="date" id="quick-checkout" class="field-control" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="quick-guests">Guests &amp; Family</label>
+                        <select id="quick-guests" class="field-control">
+                            <option value="2 Adults">2 Adults</option>
+                            <option value="2 Adults, 1 Child">2 Adults, 1 Child</option>
+                            <option value="4 Adults (Family)">4 Adults (Family)</option>
+                            <option value="6+ Group / Full Wing">6+ Group / Full Wing</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <button type="submit" class="btn btn-navy" style="width: 100%; height: 47px;">
+                            Check Availability
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT & FAMILY HOSPITALITY ==================== -->
+    <section class="section-pad" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-card-frame">
+                        <img src="WhatsApp Image 2026-12-01 at 2.22.59 PM.jpeg"
+                             alt="Captain's Cabin Homestay & Family Stay Front Entrance"
+                             data-fallback="exterior"
+                             onerror="applyFallback(this)">
+                    </div>
+                    <div class="about-floating-tag">
+                        <strong>5 Mins</strong>
+                        <span>From Lal Bahadur Shastri Airport</span>
+                    </div>
+                </div>
+
+                <div class="about-copy reveal delay-1">
+                    <span class="eyebrow">Welcome Home in Varanasi</span>
+                    <h2 class="section-title">Designed for <span>Families</span>, Flyers &amp; Peaceful Stays</h2>
+                    <p>
+                        Tucked in a quiet, safe residential lane <strong>Near RTO Rd, behind Devantara Kashi Hotel, Babatpur, Ramai Patti (221105)</strong>, Captain’s Cabin offers the comfort of a private home combined with spotless modern interiors.
+                    </p>
+                    <p>
+                        Whether you are catching an early morning flight from Babatpur Airport, visiting Shri Kashi Vishwanath Dham with elders and kids, or hosting a relaxed family get-together in our private green lawn, we ensure personalized care around the clock.
+                    </p>
+
+                    <div class="about-pillars">
+                        <div class="pillar-box">
+                            <div class="pillar-icon">🌿</div>
+                            <div>
+                                <h4>Spacious Green Lawn</h4>
+                                <p>Private garden courtyard ideal for morning tea &amp; family gatherings.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-box">
+                            <div class="pillar-icon">✈️</div>
+                            <div>
+                                <h4>5-Min Airport Access</h4>
+                                <p>Hassle-free connectivity to Varanasi Airport &amp; Jaunpur-Varanasi Hwy.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-box">
+                            <div class="pillar-icon">🏡</div>
+                            <div>
+                                <h4>Safe Family Locality</h4>
+                                <p>Peaceful residential surroundings behind Devantara Kashi Hotel.</p>
+                            </div>
+                        </div>
+                        <div class="pillar-box">
+                            <div class="pillar-icon">🍲</div>
+                            <div>
+                                <h4>Homely Hospitality</h4>
+                                <p>Fresh home-cooked meals on request &amp; attentive host support.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. ROOMS & FAMILY SUITES ==================== -->
+    <section class="section-pad rooms-section" id="rooms">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="eyebrow">Comfortable Accommodations</span>
+                <h2 class="section-title">Rooms &amp; <span>Family Suites</span></h2>
+                <p class="section-subtitle">
+                    Clean, airy, and thoughtfully furnished rooms with warm cove lighting, plush king beds, and modern attached washrooms.
+                </p>
+            </div>
+
+            <div class="rooms-grid">
+                <!-- Card 1: Deluxe King Cabin -->
+                <article class="room-card reveal">
+                    <div class="room-media">
+                        <img src="WhatsApp Image 2026-12-10 at 5.26.22 PM.jpeg"
+                             alt="Deluxe King Cabin"
+                             data-fallback="bedroom"
+                             onerror="applyFallback(this)">
+                        <span class="room-tag">Cozy &amp; Modern</span>
+                        <span class="room-price-pill">₹1,800 <small>/ night</small></span>
+                    </div>
+                    <div class="room-body">
+                        <h3 class="room-title">Deluxe King Cabin</h3>
+                        <p class="room-desc">Ideal for couples, solo flyers, and business travelers looking for a peaceful night’s rest near Babatpur Airport.</p>
+                        <ul class="room-specs">
+                            <li>❄️ Split AC</li>
+                            <li>🛏️ King Bed</li>
+                            <li>📺 Smart TV</li>
+                            <li>🚿 Attached Washroom</li>
+                            <li>📶 Free Wi-Fi</li>
+                        </ul>
+                        <div class="room-actions">
+                            <button type="button" class="btn btn-outline-navy" onclick="openRoomModal(0)">View Details</button>
+                            <button type="button" class="btn btn-gold" onclick="selectRoomForBooking(0)">Select Room</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Captain's Executive Room -->
+                <article class="room-card reveal delay-1">
+                    <div class="room-media">
+                        <img src="dddgdggg.jpeg"
+                             alt="Captain's Executive Room"
+                             data-fallback="bedroom"
+                             onerror="applyFallback(this)">
+                        <span class="room-tag">Most Popular</span>
+                        <span class="room-price-pill">₹2,400 <small>/ night</small></span>
+                    </div>
+                    <div class="room-body">
+                        <h3 class="room-title">Captain's Executive Room</h3>
+                        <p class="room-desc">Extra-spacious room featuring private balcony access, in-room lounge seating, and optional home-style breakfast.</p>
+                        <ul class="room-specs">
+                            <li>🌅 Balcony Access</li>
+                            <li>❄️ Split AC</li>
+                            <li>🛏️ King Bed</li>
+                            <li>🛋️ Lounge Seating</li>
+                            <li>🍳 Breakfast Option</li>
+                        </ul>
+                        <div class="room-actions">
+                            <button type="button" class="btn btn-outline-navy" onclick="openRoomModal(1)">View Details</button>
+                            <button type="button" class="btn btn-gold" onclick="selectRoomForBooking(1)">Select Room</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Family Suite & Group Wing -->
+                <article class="room-card reveal delay-2">
+                    <div class="room-media">
+                        <img src="WhatsApp Image 2026-12-10 at 5.26.21 PM.jpeg"
+                             alt="Family Suite & Group Wing"
+                             data-fallback="lounge"
+                             onerror="applyFallback(this)">
+                        <span class="room-tag">Best for Families</span>
+                        <span class="room-price-pill">₹3,800 <small>/ night</small></span>
+                    </div>
+                    <div class="room-body">
+                        <h3 class="room-title">Family Suite &amp; Group Wing</h3>
+                        <p class="room-desc">Designed for families and groups with 2 interconnected bedrooms, a private sofa living area, and direct lawn access.</p>
+                        <ul class="room-specs">
+                            <li>👨‍👩‍👧‍👦 2 Bedrooms</li>
+                            <li>🛋️ Living Area</li>
+                            <li>🌿 Lawn Access</li>
+                            <li>❄️ Full AC</li>
+                            <li>📺 Smart TV</li>
+                        </ul>
+                        <div class="room-actions">
+                            <button type="button" class="btn btn-outline-navy" onclick="openRoomModal(2)">View Details</button>
+                            <button type="button" class="btn btn-gold" onclick="selectRoomForBooking(2)">Select Room</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. FILTERABLE PHOTO GALLERY ==================== -->
+    <section class="section-pad" id="gallery">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="eyebrow">Inside Captain’s Cabin</span>
+                <h2 class="section-title">Property <span>Photo Gallery</span></h2>
+                <p class="section-subtitle">
+                    Explore our anchor-themed facade, manicured garden lawn, cozy bedrooms, and warm family lounges. Click any photo to enlarge.
+                </p>
+
+                <div class="gallery-filters" role="tablist">
+                    <button type="button" class="filter-btn active" onclick="filterGallery('all', this)">All Photos</button>
+                    <button type="button" class="filter-btn" onclick="filterGallery('exterior', this)">Exterior &amp; Lawn</button>
+                    <button type="button" class="filter-btn" onclick="filterGallery('bedrooms', this)">Bedrooms</button>
+                    <button type="button" class="filter-btn" onclick="filterGallery('lounge', this)">Lounge &amp; Interiors</button>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Photo 1 -->
+                <div class="gallery-card reveal" data-cat="exterior" onclick="openLightbox(this)">
+                    <img src="WhatsApp Image 2026-12-01 at 2.22.59 PM.jpeg" alt="Captain's Cabin Illuminated Anchor Facade" data-fallback="exterior" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Exterior &amp; Lawn</span>
+                        <div class="gallery-caption">Signature Anchor Facade &amp; Arched Entrance</div>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="gallery-card reveal" data-cat="exterior" onclick="openLightbox(this)">
+                    <img src="fdsfdsfdss.jpeg" alt="Lush Green Garden Lawn Courtyard" data-fallback="lawn" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Exterior &amp; Lawn</span>
+                        <div class="gallery-caption">Private Green Lawn &amp; Courtyard View</div>
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="gallery-card reveal" data-cat="exterior" onclick="openLightbox(this)">
+                    <img src="fdsfdsfds.jpeg" alt="Evening Family Gathering in the Lawn" data-fallback="lawn" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Exterior &amp; Lawn</span>
+                        <div class="gallery-caption">Evening Family Sit-Out &amp; Lawn Gathering</div>
+                    </div>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="gallery-card reveal" data-cat="bedrooms" onclick="openLightbox(this)">
+                    <img src="WhatsApp Image 2026-12-10 at 5.26.22 PM.jpeg" alt="Deluxe King Bedroom with Cove Lighting" data-fallback="bedroom" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Bedrooms</span>
+                        <div class="gallery-caption">Deluxe King Cabin with Designer Cove Ceiling</div>
+                    </div>
+                </div>
+
+                <!-- Photo 5 -->
+                <div class="gallery-card reveal" data-cat="bedrooms" onclick="openLightbox(this)">
+                    <img src="dddgdggg.jpeg" alt="Captain's Executive Bedroom with Seating" data-fallback="bedroom" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Bedrooms</span>
+                        <div class="gallery-caption">Captain's Executive Suite with Relaxing Seating</div>
+                    </div>
+                </div>
+
+                <!-- Photo 6 -->
+                <div class="gallery-card reveal" data-cat="bedrooms" onclick="openLightbox(this)">
+                    <img src="dgdgdr.jpeg" alt="Interconnected Family Wing Bedroom" data-fallback="bedroom" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Bedrooms</span>
+                        <div class="gallery-caption">Interconnected Family Wing Room</div>
+                    </div>
+                </div>
+
+                <!-- Photo 7 -->
+                <div class="gallery-card reveal" data-cat="lounge" onclick="openLightbox(this)">
+                    <img src="WhatsApp Image 2026-12-10 at 5.26.21 PM.jpeg" alt="Family Living Lounge with Chandelier" data-fallback="lounge" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Lounge &amp; Interiors</span>
+                        <div class="gallery-caption">Family Living Lounge with Pendant Chandelier &amp; Smart TV</div>
+                    </div>
+                </div>
+
+                <!-- Photo 8 -->
+                <div class="gallery-card reveal" data-cat="lounge" onclick="openLightbox(this)">
+                    <img src="ggrggg.jpeg" alt="Reception Lobby and Wooden Interiors" data-fallback="lounge" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Lounge &amp; Interiors</span>
+                        <div class="gallery-caption">Warm Wood-Paneled Reception &amp; Guest Lounge</div>
+                    </div>
+                </div>
+
+                <!-- Photo 9 -->
+                <div class="gallery-card reveal" data-cat="lounge" onclick="openLightbox(this)">
+                    <img src="WhatsApp Image 2026-12-10 at 5.26.22 PMsdfds.jpeg" alt="Designer Staircase and Floral Wall Mural" data-fallback="lounge" onerror="applyFallback(this)">
+                    <div class="gallery-overlay">
+                        <span class="gallery-cat">Lounge &amp; Interiors</span>
+                        <div class="gallery-caption">Granite Staircase &amp; Accent Feature Wall</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. HOMESTAY AMENITIES GRID ==================== -->
+    <section class="section-pad amenities-section" id="amenities">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="eyebrow" style="color: var(--gold);">Thoughtful Comforts</span>
+                <h2 class="section-title">Homestay <span>Amenities</span></h2>
+                <p class="section-subtitle">
+                    Everything your family needs for a relaxed, worry-free stay in Babatpur, Varanasi.
+                </p>
+            </div>
+
+            <div class="amenities-grid">
+                <div class="amenity-card reveal">
+                    <div class="amenity-icon">⚡</div>
+                    <h3>24/7 Power Backup</h3>
+                    <p>Uninterrupted electricity with full inverter &amp; generator support across all cabins.</p>
+                </div>
+
+                <div class="amenity-card reveal delay-1">
+                    <div class="amenity-icon">📶</div>
+                    <h3>High-Speed Wi-Fi</h3>
+                    <p>Complimentary high-speed fiber internet suitable for remote work and streaming.</p>
+                </div>
+
+                <div class="amenity-card reveal delay-2">
+                    <div class="amenity-icon">🚗</div>
+                    <h3>Private Parking</h3>
+                    <p>Safe, dedicated on-premise parking space for family cars and SUVs.</p>
+                </div>
+
+                <div class="amenity-card reveal delay-3">
+                    <div class="amenity-icon">🌿</div>
+                    <h3>Lush Green Garden Lawn</h3>
+                    <p>Expansive outdoor lawn for kids to play and elders to enjoy peaceful walks.</p>
+                </div>
+
+                <div class="amenity-card reveal">
+                    <div class="amenity-icon">❄️</div>
+                    <h3>Split AC Rooms</h3>
+                    <p>All bedrooms feature whisper-quiet split air conditioners and fresh cotton linens.</p>
+                </div>
+
+                <div class="amenity-card reveal delay-1">
+                    <div class="amenity-icon">🍲</div>
+                    <h3>Home-Cooked Meals</h3>
+                    <p>Fresh, hygienic vegetarian &amp; home-style Indian meals prepared on request.</p>
+                </div>
+
+                <div class="amenity-card reveal delay-2">
+                    <div class="amenity-icon">🛋️</div>
+                    <h3>Family Lounge</h3>
+                    <p>Comfortable sofa seating with Smart TV for shared family evenings indoors.</p>
+                </div>
+
+                <div class="amenity-card reveal delay-3">
+                    <div class="amenity-icon">✈️</div>
+                    <h3>5 Mins from Babatpur Airport</h3>
+                    <p>Quick access to Lal Bahadur Shastri International Airport &amp; RTO Road.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7 & 8. LIVE TARIFF CALCULATOR & LOCATION ==================== -->
+    <section class="section-pad" id="booking">
+        <div class="container">
+            <div class="booking-location-grid">
+                <!-- Left: Live Stay Tariff Calculator & Direct WhatsApp Booking -->
+                <div class="booking-card reveal">
+                    <span class="eyebrow">Direct Homestay Reservation</span>
+                    <h2 class="section-title" style="font-size: 2.1rem;">Stay Tariff Calculator &amp; <span>Booking</span></h2>
+                    <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.94rem;">
+                        Calculate your exact stay cost instantly and confirm directly via WhatsApp with zero commission fees.
+                    </p>
+
+                    <form id="booking-form" onsubmit="confirmViaWhatsApp(event)">
+                        <div class="form-grid-2">
+                            <div class="field-group">
+                                <label for="guest-name">Full Name *</label>
+                                <input type="text" id="guest-name" class="field-control" placeholder="e.g., Rajesh Sharma" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="guest-phone">Mobile / WhatsApp Number *</label>
+                                <input type="tel" id="guest-phone" class="field-control" placeholder="e.g., +91 98390 XXXXX" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="field-group">
+                                <label for="book-checkin">Check-In Date *</label>
+                                <input type="date" id="book-checkin" class="field-control" required onchange="calculateTariff()">
+                            </div>
+                            <div class="field-group">
+                                <label for="book-checkout">Check-Out Date *</label>
+                                <input type="date" id="book-checkout" class="field-control" required onchange="calculateTariff()">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="field-group">
+                                <label for="book-room">Select Room / Suite *</label>
+                                <select id="book-room" class="field-control" onchange="calculateTariff()">
+                                    <option value="1800" data-name="Deluxe King Cabin (₹1,800/night)">Deluxe King Cabin — ₹1,800 / night</option>
+                                    <option value="2400" data-name="Captain's Executive Room (₹2,400/night)">Captain's Executive Room — ₹2,400 / night</option>
+                                    <option value="3800" data-name="Family Suite & Group Wing (₹3,800/night)">Family Suite &amp; Group Wing — ₹3,800 / night</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="book-guests">Number of Guests</label>
+                                <select id="book-guests" class="field-control">
+                                    <option value="1 Adult">1 Adult</option>
+                                    <option value="2 Adults" selected>2 Adults</option>
+                                    <option value="2 Adults + 1-2 Kids">2 Adults + 1-2 Kids</option>
+                                    <option value="4 Adults (Family)">4 Adults (Family)</option>
+                                    <option value="6+ Adults (Group)">6+ Adults (Group)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group" style="margin-top: 16px;">
+                            <label for="book-notes">Special Requests (Airport Pickup, Home Meals, Early Check-in)</label>
+                            <input type="text" id="book-notes" class="field-control" placeholder="Optional notes for our host desk...">
+                        </div>
+
+                        <!-- Real-time Calculation Box -->
+                        <div class="tariff-summary">
+                            <div class="tariff-meta">
+                                <div><strong id="summary-room">Deluxe King Cabin</strong></div>
+                                <div>Duration: <strong id="summary-nights">1 Night</strong> × ₹<span id="summary-rate">1,800</span></div>
+                            </div>
+                            <div class="tariff-total">
+                                <span>Estimated Total</span>
+                                <strong>₹<span id="summary-total">1,800</span></strong>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 20px; padding: 15px; font-size: 1rem;">
+                            Confirm via WhatsApp →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Location & Map -->
+                <div class="location-stack reveal delay-1" id="location">
+                    <div class="address-card">
+                        <span class="eyebrow" style="color: var(--gold-light);">Find Us in Babatpur</span>
+                        <h3>Captain’s Cabin Homestay &amp; Family Stay</h3>
+                        <p class="address-text">
+                            📍 <strong>Near RTO Rd, behind Devantara Kashi Hotel, Babatpur, Ramai Patti, Uttar Pradesh 221105</strong>
+                        </p>
+
+                        <ul class="landmark-list">
+                            <li>
+                                <span>✈️ Lal Bahadur Shastri International Airport</span>
+                                <span class="landmark-dist">~ 5 Mins</span>
+                            </li>
+                            <li>
+                                <span>🏨 Devantara Kashi Hotel &amp; RTO Road</span>
+                                <span class="landmark-dist">2 Mins Walk</span>
+                            </li>
+                            <li>
+                                <span>🚂 Varanasi Cantt Railway Station</span>
+                                <span class="landmark-dist">~ 35 Mins</span>
+                            </li>
+                            <li>
+                                <span>🛕 Shri Kashi Vishwanath Temple</span>
+                                <span class="landmark-dist">~ 45 Mins</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="map-card">
+                        <div class="map-frame-wrap">
+                            <iframe
+                                title="Captain's Cabin Homestay Location - Babatpur Ramai Patti Varanasi"
+                                src="https://maps.google.com/maps?q=Near%20RTO%20Rd,%20behind%20Devantara%20kashi%20hotel,%20Babatpur,%20Ramai%20Patti,%20Uttar%20Pradesh%20221105&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                            <a href="https://maps.google.com/?q=Near+RTO+Rd,+behind+Devantara+kashi+hotel,+Babatpur,+Ramai+Patti,+Uttar+Pradesh+221105"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="map-cta-float">
+                                Open in Google Maps ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand">
+                        <div class="brand-emblem">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8A252" stroke-width="2.2">
+                                <circle cx="12" cy="5" r="3"/>
+                                <line x1="12" y1="22" x2="12" y2="8"/>
+                                <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="brand-name">CAPTAIN’S CABIN</span>
+                            <span class="brand-sub">HOMESTAY &amp; FAMILY STAY</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 0.9rem; line-height: 1.65;">
+                        A serene, family-friendly homestay offering comfortable AC cabins, a private green garden lawn, and warm hospitality near Varanasi Airport.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Quick Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Our Homestay</a></li>
+                        <li><a href="#rooms">Rooms &amp; Family Suites</a></li>
+                        <li><a href="#gallery">Photo Gallery</a></li>
+                        <li><a href="#amenities">Homestay Amenities</a></li>
+                        <li><a href="#booking">Tariff Calculator &amp; Booking</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Address &amp; Contact</h4>
+                    <ul class="footer-links">
+                        <li>📍 Near RTO Rd, behind Devantara Kashi Hotel, Babatpur, Ramai Patti, Uttar Pradesh 221105</li>
+                        <li>📞 Host Desk: +91 98390 12345</li>
+                        <li>🕒 Check-in: 12:00 PM | Check-out: 11:00 AM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> Captain’s Cabin Homestay &amp; Family Stay. All Rights Reserved.</span>
+                <span>Babatpur, Ramai Patti, Varanasi • UP 221105</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Chat Button -->
+    <a href="https://wa.me/919839012345?text=Hello%20Captain's%20Cabin%20Homestay!%20I%20would%20like%20to%20know%20about%20room%20availability."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="wa-float"
+       aria-label="Chat on WhatsApp">
+        <span>💬 WhatsApp Host</span>
+    </a>
+
+    <!-- ==================== ROOM DETAILS MODAL ==================== -->
+    <div class="modal-backdrop" id="room-modal" onclick="closeModalOnBackdrop(event, 'room-modal')">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeModal('room-modal')" aria-label="Close">×</button>
+            <img id="modal-room-img" class="modal-img" src="" alt="Room Preview">
+            <div class="modal-content">
+                <span class="eyebrow" id="modal-room-tag">Room Details</span>
+                <h3 class="room-title" id="modal-room-title">Room Title</h3>
+                <p id="modal-room-desc" style="margin-top: 10px; color: var(--slate); font-size: 0.94rem;"></p>
+                <ul class="room-specs" id="modal-room-specs" style="margin-top: 16px;"></ul>
+                <div style="margin-top: 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+                    <div>
+                        <span style="font-size: 0.78rem; color: var(--text-muted); display: block;">Tariff</span>
+                        <strong id="modal-room-price" style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy);">₹1,800 / night</strong>
+                    </div>
+                    <button type="button" class="btn btn-gold" id="modal-select-btn">Select &amp; Calculate Stay →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div class="modal-backdrop" id="lightbox-modal" onclick="closeModalOnBackdrop(event, 'lightbox-modal')">
+        <div class="lightbox-box">
+            <button type="button" class="modal-close" onclick="closeModal('lightbox-modal')" aria-label="Close">×</button>
+            <img id="lightbox-img" src="" alt="Enlarged Property Photo">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. Crisp Architectural / Interior SVG Data-URI Fallbacks (in case local images are absent)
+        const svgFallbacks = {
+            exterior: "data:image/svg+xml;utf8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+                    <defs>
+                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1B2A38"/><stop offset="100%" stop-color="#2C4257"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="520" fill="url(#sky)"/>
+                    <rect x="110" y="70" width="580" height="390" rx="16" fill="#FAF7F2" stroke="#C8A252" stroke-width="4"/>
+                    <rect x="135" y="95" width="130" height="165" rx="8" fill="#1B2A38" stroke="#C8A252" stroke-width="3"/>
+                    <circle cx="200" cy="145" r="14" fill="none" stroke="#C8A252" stroke-width="4"/>
+                    <line x1="200" y1="159" x2="200" y2="225" stroke="#C8A252" stroke-width="4"/>
+                    <path d="M168 195 Q200 245 232 195" fill="none" stroke="#C8A252" stroke-width="4"/>
+                    <rect x="290" y="95" width="375" height="165" rx="8" fill="#25384B"/>
+                    <rect x="220" y="280" width="360" height="44" rx="6" fill="#3E2B1E" stroke="#C8A252" stroke-width="2"/>
+                    <text x="400" y="308" text-anchor="middle" fill="#E2C583" font-family="Georgia,serif" font-size="22" font-weight="bold" letter-spacing="3">CAPTAIN'S CABIN</text>
+                    <path d="M170 460 L170 365 A55 55 0 0 1 280 365 L280 460 Z" fill="#1B2A38"/>
+                    <path d="M345 460 L345 365 A55 55 0 0 1 455 365 L455 460 Z" fill="#1B2A38"/>
+                    <path d="M520 460 L520 365 A55 55 0 0 1 630 365 L630 460 Z" fill="#1B2A38"/>
+                </svg>
+            `),
+            bedroom: "data:image/svg+xml;utf8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+                    <rect width="800" height="520" fill="#FAF7F2"/>
+                    <rect x="70" y="35" width="660" height="75" rx="12" fill="#1B2A38" stroke="#C8A252" stroke-width="3"/>
+                    <rect x="190" y="210" width="420" height="110" rx="12" fill="#4A3525" stroke="#C8A252" stroke-width="3"/>
+                    <rect x="170" y="305" width="460" height="145" rx="14" fill="#FFFFFF" stroke="#1B2A38" stroke-width="3"/>
+                    <rect x="170" y="365" width="460" height="36" fill="#1B2A38"/>
+                    <rect x="235" y="265" width="130" height="45" rx="10" fill="#F1ECE1" stroke="#C8A252" stroke-width="2"/>
+                    <rect x="435" y="265" width="130" height="45" rx="10" fill="#F1ECE1" stroke="#C8A252" stroke-width="2"/>
+                    <text x="400" y="488" text-anchor="middle" fill="#1B2A38" font-family="sans-serif" font-size="16" font-weight="bold">CAPTAIN'S CABIN — AIR-CONDITIONED KING BEDROOM</text>
+                </svg>
+            `),
+            lounge: "data:image/svg+xml;utf8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+                    <rect width="800" height="520" fill="#F1ECE1"/>
+                    <rect x="280" y="110" width="240" height="130" rx="10" fill="#1B2A38" stroke="#C8A252" stroke-width="4"/>
+                    <text x="400" y="182" text-anchor="middle" fill="#E2C583" font-family="Georgia,serif" font-size="18">Family Smart Lounge</text>
+                    <rect x="140" y="295" width="520" height="115" rx="18" fill="#6E472B" stroke="#1B2A38" stroke-width="3"/>
+                    <rect x="260" y="425" width="280" height="45" rx="8" fill="#3B2516" stroke="#C8A252" stroke-width="2"/>
+                </svg>
+            `),
+            lawn: "data:image/svg+xml;utf8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520">
+                    <rect width="800" height="260" fill="#1B2A38"/>
+                    <rect y="260" width="800" height="260" fill="#2E5A36"/>
+                    <circle cx="650" cy="95" r="36" fill="#E2C583" opacity="0.85"/>
+                    <rect x="90" y="300" width="620" height="160" rx="18" fill="#3B7345" stroke="#C8A252" stroke-width="3"/>
+                    <text x="400" y="388" text-anchor="middle" fill="#FAF7F2" font-family="Georgia,serif" font-size="22" font-weight="bold">Private Green Garden Lawn • Babatpur</text>
+                </svg>
+            `)
+        };
+
+        function applyFallback(imgEl) {
+            const type = imgEl.getAttribute('data-fallback') || 'exterior';
+            imgEl.onerror = null;
+            imgEl.src = svgFallbacks[type] || svgFallbacks.exterior;
+        }
+
+        // 2. Room Data for Interactive Modal & Booking Sync
+        const roomsData = [
+            {
+                title: "Deluxe King Cabin",
+                tag: "Cozy & Modern • ₹1,800/night",
+                price: 1800,
+                img: "WhatsApp Image 2026-12-10 at 5.26.22 PM.jpeg",
+                fallback: "bedroom",
+                desc: "A serene, air-conditioned bedroom featuring a plush king-size bed, warm cove ceiling lighting, 32-inch Smart TV, high-speed Wi-Fi, and a spotless attached western washroom. Ideal for couples and airport transit travelers.",
+                specs: ["❄️ Split AC", "🛏️ King Bed", "📺 Smart TV", "🚿 Attached Washroom", "📶 High-Speed Wi-Fi", "⚡ 24/7 Backup"]
+            },
+            {
+                title: "Captain's Executive Room",
+                tag: "Most Popular • ₹2,400/night",
+                price: 2400,
+                img: "dddgdggg.jpeg",
+                fallback: "bedroom",
+                desc: "Our signature executive cabin with direct access to the glass-railing front balcony, dedicated in-room lounge chairs, king bed, split AC, and optional freshly prepared home-style breakfast.",
+                specs: ["🌅 Balcony Access", "❄️ Split AC", "🛏️ King Bed", "🛋️ Lounge Seating", "🍳 Breakfast Option", "📶 Free Wi-Fi"]
+            },
+            {
+                title: "Family Suite & Group Wing",
+                tag: "Ideal for Families & Groups • ₹3,800/night",
+                price: 3800,
+                img: "WhatsApp Image 2026-12-10 at 5.26.21 PM.jpeg",
+                fallback: "lounge",
+                desc: "Designed specifically for families and group travelers—featuring 2 interconnected AC bedrooms, a private sofa living lounge with Smart TV, and direct access to our green garden lawn.",
+                specs: ["👨‍👩‍👧‍👦 2 Interconnected Bedrooms", "🛋️ Private Living Area", "🌿 Direct Lawn Access", "❄️ Full AC", "🚗 Private Parking"]
+            }
+        ];
+
+        // 3. Navbar Scroll & Mobile Menu
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 40) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        document.getElementById('hamburger-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        });
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.remove('open');
+        }
+
+        // 4. IntersectionObserver Scroll Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 5. Gallery Filtering & Lightbox
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.gallery-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-cat') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function openLightbox(cardEl) {
+            const img = cardEl.querySelector('img');
+            const caption = cardEl.querySelector('.gallery-caption').textContent;
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.add('active');
+        }
+
+        // 6. Room Modal & Selection
+        function openRoomModal(index) {
+            const room = roomsData[index];
+            const modalImg = document.getElementById('modal-room-img');
+            modalImg.setAttribute('data-fallback', room.fallback);
+            modalImg.onerror = function() { applyFallback(this); };
+            modalImg.src = room.img;
+
+            document.getElementById('modal-room-tag').textContent = room.tag;
+            document.getElementById('modal-room-title').textContent = room.title;
+            document.getElementById('modal-room-desc').textContent = room.desc;
+            document.getElementById('modal-room-price').textContent = `₹${room.price.toLocaleString('en-IN')} / night`;
+
+            const specsEl = document.getElementById('modal-room-specs');
+            specsEl.innerHTML = room.specs.map(s => `<li>${s}</li>`).join('');
+
+            document.getElementById('modal-select-btn').onclick = () => {
+                closeModal('room-modal');
+                selectRoomForBooking(index);
+            };
+
+            document.getElementById('room-modal').classList.add('active');
+        }
+
+        function selectRoomForBooking(index) {
+            const roomSelect = document.getElementById('book-room');
+            roomSelect.selectedIndex = index;
+            calculateTariff();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function closeModalOnBackdrop(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+
+        // 7. Date Initialization & Live Tariff Calculator
+        function initDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const fmt = d => d.toISOString().split('T')[0];
+
+            ['quick-checkin', 'book-checkin'].forEach(id => {
+                const el = document.getElementById(id);
+                el.min = fmt(today);
+                el.value = fmt(today);
+            });
+
+            ['quick-checkout', 'book-checkout'].forEach(id => {
+                const el = document.getElementById(id);
+                el.min = fmt(tomorrow);
+                el.value = fmt(tomorrow);
+            });
+
+            document.getElementById('year').textContent = today.getFullYear();
+            calculateTariff();
+        }
+
+        function applyQuickSearch(e) {
+            e.preventDefault();
+            document.getElementById('book-checkin').value = document.getElementById('quick-checkin').value;
+            document.getElementById('book-checkout').value = document.getElementById('quick-checkout').value;
+            calculateTariff();
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function calculateTariff() {
+            const checkinVal = document.getElementById('book-checkin').value;
+            const checkoutVal = document.getElementById('book-checkout').value;
+            const roomSelect = document.getElementById('book-room');
+            const rate = parseInt(roomSelect.value, 10) || 1800;
+            const roomName = roomSelect.options[roomSelect.selectedIndex].getAttribute('data-name').split(' (')[0];
+
+            let nights = 1;
+            if (checkinVal && checkoutVal) {
+                const d1 = new Date(checkinVal);
+                const d2 = new Date(checkoutVal);
+                const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+                nights = diffDays > 0 ? diffDays : 1;
+            }
+
+            const total = nights * rate;
+            document.getElementById('summary-room').textContent = roomName;
+            document.getElementById('summary-nights').textContent = `${nights} Night${nights > 1 ? 's' : ''}`;
+            document.getElementById('summary-rate').textContent = rate.toLocaleString('en-IN');
+            document.getElementById('summary-total').textContent = total.toLocaleString('en-IN');
+        }
+
+        // 8. Confirm via WhatsApp
+        function confirmViaWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const phone = document.getElementById('guest-phone').value.trim();
+            const checkin = document.getElementById('book-checkin').value;
+            const checkout = document.getElementById('book-checkout').value;
+            const roomSelect = document.getElementById('book-room');
+            const roomLabel = roomSelect.options[roomSelect.selectedIndex].getAttribute('data-name');
+            const guests = document.getElementById('book-guests').value;
+            const notes = document.getElementById('book-notes').value.trim();
+            const nights = document.getElementById('summary-nights').textContent;
+            const total = document.getElementById('summary-total').textContent;
+
+            const text =
+                `⚓ *Booking Inquiry — Captain's Cabin Homestay & Family Stay*%0A` +
+                `📍 *Location:* Near RTO Rd, behind Devantara Kashi Hotel, Babatpur, Ramai Patti, UP 221105%0A%0A` +
+                `👤 *Name:* ${encodeURIComponent(name)}%0A` +
+                `📞 *Phone:* ${encodeURIComponent(phone)}%0A` +
+                `🛏️ *Room:* ${encodeURIComponent(roomLabel)}%0A` +
+                `📅 *Check-In:* ${checkin}%0A` +
+                `📅 *Check-Out:* ${checkout} (${encodeURIComponent(nights)})%0A` +
+                `👨‍👩‍👧‍👦 *Guests:* ${encodeURIComponent(guests)}%0A` +
+                `💰 *Estimated Tariff:* ₹${total}%0A` +
+                (notes ? `📝 *Notes:* ${encodeURIComponent(notes)}%0A` : '') +
+                `%0APlease confirm availability.`;
+
+            window.open(`https://wa.me/919839012345?text=${text}`, '_blank', 'noopener');
+        }
+
+        window.addEventListener('DOMContentLoaded', initDates);
+    </script>
+</body>
+</html>
